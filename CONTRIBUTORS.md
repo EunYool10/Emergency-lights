@@ -4,7 +4,7 @@
 
 | 계정 | 커밋 수 |
 | --- | ---: |
-| [@codex](https://github.com/codex) | 2 |
+| [@codex](https://github.com/codex) | 3 |
 | [@EunYool10](https://github.com/EunYool10) | 2 |
 | [@github-actions[bot]](https://github.com/github-actions%5Bbot%5D) | 2 |
 | [@appelpf](https://github.com/appelpf) | 1 |
