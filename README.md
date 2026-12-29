@@ -1,4 +1,7 @@
 # Emergency-lights
+
+[GitHub 기여자 목록](CONTRIBUTORS.md)
+
 Emergency lights
 사람
 김우겸

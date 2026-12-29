@@ -1,0 +1,32 @@
+name: 기여자 목록 갱신
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributors-sync
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: GitHub 기여자 목록 생성
+        run: node scripts/update_contributors.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: 변경된 목록 커밋
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add CONTRIBUTORS.md
+          if ! git diff --cached --quiet; then
+            git commit -m '기여자 목록 자동 갱신'
+            git push
+          fi
