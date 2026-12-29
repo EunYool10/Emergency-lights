@@ -2,6 +2,8 @@
 
 [GitHub 기여자 목록](CONTRIBUTORS.md)
 
+[개발자 안내](README-dev.md) | [보안 정책](SECURITY.md) | [MIT 라이선스](LICENSE)
+
 <!-- contributors:start -->
 ## 기여자
 
