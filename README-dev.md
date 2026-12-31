@@ -3,8 +3,8 @@
 ## 저장소 구성
 
 - README.md는 프로젝트 소개와 자동 갱신 기여자 목록을 담습니다.
-- CONTRIBUTORS.md는 기본 브랜치의 커밋 작성자 목록입니다.
-- scripts/update_contributors.mjs는 GitHub API에서 커밋 작성자를 집계합니다.
+- CONTRIBUTORS.md는 기본 브랜치의 커밋 작성자와 공동 작성자 목록입니다.
+- scripts/update_contributors.mjs는 GitHub API에서 커밋 작성자와 공동 작성자(Co-authored-by)를 집계합니다.
 - .github/workflows/contributors.yml은 README와 기여자 목록을 갱신합니다.
 - .github/workflows/check.yml은 문서와 스크립트를 검사합니다.
 - .github/dependabot.yml은 GitHub Actions 업데이트를 확인합니다.
@@ -20,7 +20,7 @@ node scripts/update_contributors.mjs
 git diff -- README.md CONTRIBUTORS.md
 ~~~
 
-두 번째 명령은 GitHub API를 호출하고 로컬 문서를 수정합니다. 비공개 저장소에서는 적절한 읽기 권한의 GITHUB_TOKEN과 GITHUB_REPOSITORY를 환경변수로 설정합니다. 토큰을 커밋하지 않습니다.
+두 번째 명령은 GitHub API를 호출하고 로컬 문서를 수정합니다. 공동 작성자는 GITHUB_TOKEN이 있을 때 집계합니다. 비공개 저장소에서는 적절한 읽기 권한의 GITHUB_TOKEN과 GITHUB_REPOSITORY를 환경변수로 설정합니다. 토큰을 커밋하지 않습니다.
 
 ## 변경 및 검토
 
