@@ -9,7 +9,7 @@
 - .github/workflows/contributors.yml은 README와 기여자 목록을 갱신합니다.
 - .github/workflows/check.yml은 문서와 스크립트를 검사합니다.
 - .github/dependabot.yml은 GitHub Actions 업데이트를 확인합니다.
-- SECURITY.md는 보안 신고 정책 양식입니다.
+- SECURITY.md는 보안 신고 방법과 처리 절차를 담습니다.
 
 ## 로컬 확인
 
