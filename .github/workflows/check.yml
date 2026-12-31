@@ -18,3 +18,4 @@ jobs:
           test -s README.md
           test -s scripts/update_contributors.mjs
           node --check scripts/update_contributors.mjs
+          node --test scripts/update_contributors.test.mjs
