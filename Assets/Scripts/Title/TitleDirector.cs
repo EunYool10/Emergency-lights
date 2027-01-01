@@ -18,8 +18,9 @@ namespace Changbyeon
         [SerializeField] Text dateText;
         [SerializeField] Text dayText;
         [SerializeField] Text timeText;
+        [SerializeField] RawImage calendar;
 
-        int shownSecond = -1;
+        int shownSecond = -1, shownMonth;
 
         public EventScheduler Events { get; private set; }
 
@@ -57,6 +58,15 @@ namespace Changbyeon
             dateText.text = now.ToString("yyyy. MM. dd");
             dayText.text = GameClock.Day(now);
             timeText.text = now.ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
+            if (now.Month != shownMonth) ShowMonth(shownMonth = now.Month);
+        }
+
+        /// <summary>벽 달력을 그달로 넘깁니다. 그림에는 2001년 열두 달이 4열 3행으로 들어 있습니다.</summary>
+        public void ShowMonth(int month)
+        {
+            int column = (month - 1) % 4, row = (month - 1) / 4;
+            // 옆 달이 비치지 않게 가장자리 1픽셀을 뺍니다.
+            calendar.uvRect = new Rect((column * 220 + 1) / 880f, ((2 - row) * 260 + 1) / 780f, 218f / 880f, 258f / 780f);
         }
 
         // 경비원이 화면 속 그림자를 알아차리는 것은 가끔뿐입니다.

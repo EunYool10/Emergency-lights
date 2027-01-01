@@ -114,6 +114,8 @@ namespace Changbyeon.EditorTools
 
             var layer1 = Layer("1_Background", stage);
             Picture("Room", layer1, "background.png", 0, 0, W, H);
+            var calendar = Picture("Calendar", layer1, "calendar_2001.png", 691, 76, 218, 258);
+            calendar.uvRect = new Rect(1f / 880f, 521f / 780f, 218f / 880f, 258f / 780f);
 
             var layer2 = Layer("2_CCTV", stage);
             var screen = Picture("Screen", layer2, null, 650, 375, 415, 335);
@@ -176,7 +178,7 @@ namespace Changbyeon.EditorTools
             }
             var director = new GameObject("Title Director").AddComponent<TitleDirector>();
             Set(director, ("config", config), ("rec", rec), ("guard", guard), ("glitch", glitch), ("feed", cctvFeed),
-                ("shadow", cctvShadow), ("menu", menu), ("sound", sound), ("dateText", date), ("dayText", day), ("timeText", time));
+                ("shadow", cctvShadow), ("menu", menu), ("sound", sound), ("dateText", date), ("dayText", day), ("timeText", time), ("calendar", calendar));
 
             EditorSceneManager.SaveScene(scene, "Assets/Scenes/Title.unity");
         }

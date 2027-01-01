@@ -18,7 +18,7 @@ Unity 6000.3.31f1(Unity 6.3 LTS), URP로 만듭니다. 저장소 폴더를 Unity
 
 편집기 메뉴 `창변 > 시작 화면 다시 만들기`는 시작 화면을 처음부터 다시 만들고, 장면에서 직접 고친 내용을 덮어씁니다. `창변 > Windows 빌드`는 build/windows에 실행 파일을 만듭니다.
 
-개발용 빌드는 `-probe shots|menu|soak -out 폴더` 인자로 화면 저장, 메뉴 점검, 장시간 점검을 합니다.
+개발용 빌드는 `-probe shots|menu|keys|calendar|soak -out 폴더` 인자로 화면 저장, 메뉴 점검, 달력 점검, 장시간 점검을 합니다.
 
 ## 저장소 구성
 

@@ -16,7 +16,7 @@ namespace Changbyeon
 {
     /// <summary>
     /// 개발용 빌드에서만 도는 점검 도구. 실행 인자:
-    /// -probe shots|menu|soak -out 폴더
+    /// -probe shots|menu|keys|calendar|soak -out 폴더
     /// </summary>
     public class TitleProbe : MonoBehaviour
     {
@@ -42,7 +42,7 @@ namespace Changbyeon
         IEnumerator Run(string mode)
         {
             yield return new WaitForSecondsRealtime(2.5f);
-            yield return mode == "shots" ? Shots() : mode == "menu" ? Menu() : Soak();
+            yield return mode == "shots" ? Shots() : mode == "menu" ? Menu() : mode == "keys" ? Keys() : mode == "calendar" ? Calendar() : Soak();
             Say("DONE");
             Application.Quit();
         }
@@ -184,6 +184,36 @@ namespace Changbyeon
             Application.quitting += () => { quitting = true; Say("게임 종료 동작"); };
             Click(260, 776); yield return new WaitForSecondsRealtime(3f);
             Say("종료 여부 " + quitting);
+        }
+
+        IEnumerator Keys()
+        {
+            var seen = new HashSet<TitleEventId>();
+            Events.Started += id => seen.Add(id);
+            for (int i = 0; i < 8; i++)
+            {
+                seen.Clear();
+                yield return Tap(Key.Digit1 + i);
+                yield return new WaitForSecondsRealtime(i == 3 ? 0.8f : 4.2f);
+                if (i == 3) { yield return Shot("keys_default"); yield return new WaitForSecondsRealtime(3.5f); }
+                Say($"{i + 1} → {string.Join(", ", seen)} (창 앞 {Application.isFocused})");
+            }
+            yield return Tap(Key.F1);
+            yield return Shot("keys_list");
+            var old = Events;
+            yield return Tap(Key.F5); yield return new WaitForSecondsRealtime(1f);
+            Say($"F5 → 이전 이벤트 정리 {old.Stopped}");
+        }
+
+        IEnumerator Calendar()
+        {
+            yield return Shot("calendar_now");
+            for (int month = 1; month <= 12; month++)
+            {
+                FindFirstObjectByType<TitleDirector>().ShowMonth(month);
+                yield return null;
+                yield return Shot($"calendar_{month:00}");
+            }
         }
 
         IEnumerator Soak()
