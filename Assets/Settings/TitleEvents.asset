@@ -137,26 +137,26 @@ MonoBehaviour:
     continuous: 0
     waitsForIdle: 1
     repeatable: 1
-    firstMin: 25
-    firstMax: 45
-    minDelay: 20
-    maxDelay: 60
-    chance: 0.75
-    firstIsCertain: 1
+    firstMin: 5
+    firstMax: 10
+    minDelay: 5
+    maxDelay: 10
+    chance: 1
+    firstIsCertain: 0
     variants:
     - id: 7
       weight: 1
-      unlockAt: 25
+      unlockAt: 0
       minDuration: 1
       maxDuration: 2
     - id: 8
       weight: 0.8
-      unlockAt: 25
+      unlockAt: 0
       minDuration: 2
       maxDuration: 4
     - id: 9
       weight: 0.8
-      unlockAt: 45
+      unlockAt: 0
       minDuration: 0.5
       maxDuration: 1
   - name: "\uACBD\uBE44\uC6D0 \uC774\uC0C1 \uD589\uB3D9"

@@ -40,13 +40,12 @@ namespace Changbyeon
             new EventSlot
             {
                 name = "CCTV 그림자", channel = EventChannel.Shadow, waitsForIdle = true,
-                firstMin = 25f, firstMax = 45f, minDelay = 20f, maxDelay = 60f,
-                chance = 0.75f, firstIsCertain = true,
+                firstMin = 5f, firstMax = 10f, minDelay = 5f, maxDelay = 10f,
                 variants = new[]
                 {
-                    V(TitleEventId.CCTV_Shadow_Pass, 1f, 2f, 25f),
-                    V(TitleEventId.CCTV_Shadow_Stand, 2f, 4f, 25f, 0.8f),
-                    V(TitleEventId.CCTV_Shadow_Edge, 0.5f, 1f, 45f, 0.8f)
+                    V(TitleEventId.CCTV_Shadow_Pass, 1f, 2f),
+                    V(TitleEventId.CCTV_Shadow_Stand, 2f, 4f, 0f, 0.8f),
+                    V(TitleEventId.CCTV_Shadow_Edge, 0.5f, 1f, 0f, 0.8f)
                 }
             },
             new EventSlot

@@ -58,7 +58,7 @@ namespace Changbyeon.Tests
                 while (events.Time < 120f) events.Update(Step, true);
                 Assert.That(glitch, Is.InRange(6f, 12.1f));
                 Assert.That(noise, Is.InRange(10f, 16.1f));
-                Assert.That(shadow, Is.InRange(25f, 45.1f));
+                Assert.That(shadow, Is.InRange(5f, 10.1f));
                 Assert.That(look, Is.EqualTo(-1).Or.GreaterThanOrEqualTo(60f));
             }
         }
@@ -72,7 +72,8 @@ namespace Changbyeon.Tests
             events.Started += id => { if (IsShadow(id) && ended >= 0) gaps.Add(events.Time - ended); };
             events.Finished += id => { if (IsShadow(id)) ended = events.Time; };
             while (events.Time < 7200f) events.Update(Step, true);
-            Assert.That(gaps.Min(), Is.GreaterThanOrEqualTo(19.9f));
+            Assert.That(gaps.Min(), Is.GreaterThanOrEqualTo(4.9f));
+            Assert.That(gaps.Max(), Is.LessThanOrEqualTo(10.1f));
             var shadows = recorder.begun.Where(b => IsShadow(b.id)).Select(b => b.id).ToArray();
             Assert.AreEqual(3, shadows.Distinct().Count());
             int repeats = shadows.Skip(1).Where((id, i) => id == shadows[i]).Count();
@@ -83,13 +84,13 @@ namespace Changbyeon.Tests
         public void OpenPanelPausesAnomaliesWithoutResettingThem()
         {
             var (events, recorder) = Make(3);
-            while (events.Time < 20f) events.Update(Step, true);
+            while (events.Time < 4f) events.Update(Step, true);
             float idle = events.IdleTime;
             while (events.Time < 200f) events.Update(Step, false);
             Assert.AreEqual(idle, events.IdleTime);
             Assert.IsFalse(recorder.begun.Any(b => IsShadow(b.id)));
             Assert.IsTrue(events.IsRunning(TitleEventId.REC_Blink));
-            while (events.IdleTime < 46f) events.Update(Step, true);
+            while (events.IdleTime < 11f) events.Update(Step, true);
             Assert.IsTrue(recorder.begun.Any(b => IsShadow(b.id)));
         }
 
@@ -126,6 +127,13 @@ namespace Changbyeon.Tests
             Assert.AreEqual(1f, RecLight.Level(0.2f));
             Assert.AreEqual(0f, RecLight.Level(0.7f));
             Assert.AreEqual(1f, RecLight.Level(0.9f * 1000 + 0.2f), 0.01f);
+        }
+
+        [Test]
+        public void ProjectListensToTheNewInputSystem()
+        {
+            var player = new UnityEditor.SerializedObject(UnityEditor.AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
+            Assert.AreEqual(1, player.FindProperty("activeInputHandler").intValue);
         }
 
         [Test]

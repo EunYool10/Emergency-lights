@@ -1,4 +1,4 @@
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if CHANGBYEON_DEV || UNITY_EDITOR
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -136,15 +136,19 @@ namespace Changbyeon
             yield return Tap(Key.UpArrow); Say($"위 → {menu.Current}");
             yield return Shot("menu_quit_selected");
 
-            foreach (float y in new[] { 530f, 595f, 655f })
+            foreach (float y in new[] { 530f, 595f })
             {
                 Click(260, y); yield return new WaitForSecondsRealtime(0.2f);
                 Say($"  알림창 {menu.PanelOpen}, 장면 {SceneManager.GetActiveScene().name}");
                 yield return Shot($"menu_notice_{y}");
                 Say($"  뒤쪽 설정 줄을 누르면 → {Under(260, 716)?.name ?? "막힘"}");
-                if (y < 600f) Click(836, 519); else yield return Tap(Key.Escape);
+                if (y < 560f) Click(836, 519); else yield return Tap(Key.Escape);
                 yield return null; Say($"  닫기 → 창 {menu.PanelOpen}");
             }
+
+            Click(260, 655); yield return new WaitForSecondsRealtime(0.2f);
+            Say($"크레딧 열림 {menu.PanelOpen}"); yield return Shot("menu_credits");
+            Click(520, 766); yield return null; Say($"크레딧 닫기 → 열림 {menu.PanelOpen}");
 
             float before = Events.Time, idle = Events.IdleTime;
             Click(260, 716); yield return new WaitForSecondsRealtime(1f);

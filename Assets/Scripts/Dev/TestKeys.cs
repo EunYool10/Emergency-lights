@@ -1,4 +1,4 @@
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if CHANGBYEON_DEV || UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -47,8 +47,15 @@ namespace Changbyeon
 
         void OnGUI()
         {
+            style ??= new GUIStyle(GUI.skin.label) { richText = false, wordWrap = false };
+            style.fontSize = Mathf.Max(13, Screen.height / 45);
+            var mark = new Rect(style.fontSize, Screen.height - style.fontSize * 2.2f, style.fontSize * 12f, style.fontSize * 2f);
+            GUI.color = Color.black;
+            GUI.Label(new Rect(mark.x + 1f, mark.y + 1f, mark.width, mark.height), "개발자 버전", style);
+            GUI.color = Color.white;
+            GUI.Label(mark, "개발자 버전", style);
+
             if (!shown || director == null || director.Events == null) return;
-            style ??= new GUIStyle(GUI.skin.label) { richText = false };
             style.fontSize = Mathf.Max(11, Screen.height / 62);
             float line = style.fontSize * 1.5f, width = style.fontSize * 17f;
             var area = new Rect(Screen.width - width - 10f, Screen.height * 0.07f, width, line * (Events.Length + 3) + 12f);

@@ -74,7 +74,7 @@ namespace Changbyeon
         {
             bool isShadow = id == TitleEventId.CCTV_Shadow_Pass || id == TitleEventId.CCTV_Shadow_Stand
                 || id == TitleEventId.CCTV_Shadow_Edge;
-            if (Events.Stopped || !isShadow || Random.value >= 0.4f) return;
+            if (Events.Stopped || !isShadow || Random.value >= 0.2f) return;
             feed.StartFault(CctvFeed.Fault.Static, 0.15f);
             Events.Ask(TitleEventId.Guard_Look_CCTV, 2.5f);
         }

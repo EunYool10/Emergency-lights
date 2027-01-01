@@ -47,7 +47,7 @@ namespace Changbyeon.EditorTools
         {
             PlayerSettings.companyName = "은율";
             PlayerSettings.productName = "창변";
-            PlayerSettings.bundleVersion = "0.1.0";
+            PlayerSettings.bundleVersion = "0.1.1";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.defaultScreenWidth = 1672;
             PlayerSettings.defaultScreenHeight = 941;
@@ -55,6 +55,11 @@ namespace Changbyeon.EditorTools
             PlayerSettings.resizableWindow = true;
             PlayerSettings.runInBackground = true;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "com.eunyool.changbyeon");
+
+            // 메뉴는 새 입력 방식으로 움직입니다. 예전 방식(0)이면 마우스와 키보드가 메뉴에 닿지 않습니다.
+            var player = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
+            player.FindProperty("activeInputHandler").intValue = 1;
+            player.ApplyModifiedPropertiesWithoutUndo();
 
             var tags = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
             tags.FindProperty("layers").GetArrayElementAtIndex(CctvLayer).stringValue = "CCTV";
@@ -318,6 +323,9 @@ namespace Changbyeon.EditorTools
             var settings = Panel("Settings", ui, "설정", out var settingsClose);
             BuildSettings(settings, settingsClose);
 
+            var credits = Panel("Credits", ui, "크레딧", out var creditsClose);
+            BuildCredits(credits);
+
             var notice = BuildNotice(ui, out var noticeClose);
 
             var fade = Solid("Fade", stage, Color.black, 0, 0, W, H);
@@ -325,8 +333,9 @@ namespace Changbyeon.EditorTools
             fade.gameObject.SetActive(false);
 
             Set(menu, ("buttons", buttons), ("labels", labels), ("selection", selection), ("settingsPanel", settings.gameObject),
-                ("settingsClose", settingsClose), ("noticePanel", notice.gameObject), ("noticeClose", noticeClose), ("fade", fade), ("sound", sound));
+                ("settingsClose", settingsClose), ("creditsPanel", credits.gameObject), ("creditsClose", creditsClose), ("noticePanel", notice.gameObject), ("noticeClose", noticeClose), ("fade", fade), ("sound", sound));
             settings.gameObject.SetActive(false);
+            credits.gameObject.SetActive(false);
             notice.gameObject.SetActive(false);
             return menu;
         }
@@ -354,6 +363,22 @@ namespace Changbyeon.EditorTools
             Solid("Rule", panel, new Color(0.55f, 0.5f, 0.66f, 0.7f), 496, 222, 680, 2);
             close = TextButton("Close", panel, "닫기", 496, 742, 120, 48, TextAnchor.MiddleLeft);
             return panel;
+        }
+
+        static void BuildCredits(RectTransform panel)
+        {
+            float y = 252;
+            foreach (var (role, names) in new[]
+            {
+                ("총괄", "은율"), ("부총괄", "승준"), ("서포터", "진, 우겸"), ("테스터", "윤성, 호승, 예찬"),
+                ("GUI", "이수연 / 이윤우"), ("디자인", "구한나")
+            })
+            {
+                Label(role, panel, role, korean, 24, 496, y, 260, 48, TextAnchor.MiddleLeft);
+                Label(role + " Names", panel, names, korean, 24, 776, y, 400, 48, TextAnchor.MiddleRight);
+                Solid(role + " Rule", panel, new Color(0.4f, 0.36f, 0.5f, 0.35f), 496, y + 56, 680, 1);
+                y += 66;
+            }
         }
 
         static void BuildSettings(RectTransform panel, Button close)

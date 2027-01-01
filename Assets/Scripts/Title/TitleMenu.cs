@@ -16,6 +16,8 @@ namespace Changbyeon
         [SerializeField] RectTransform selection;
         [SerializeField] GameObject settingsPanel;
         [SerializeField] Button settingsClose;
+        [SerializeField] GameObject creditsPanel;
+        [SerializeField] Button creditsClose;
         [SerializeField] GameObject noticePanel; // 아직 만들지 않은 메뉴를 눌렀을 때의 알림창
         [SerializeField] Button noticeClose;
         [SerializeField] Graphic fade;
@@ -27,20 +29,25 @@ namespace Changbyeon
 
         int current;
         bool leaving;
+        GameObject opened;
+        Button openedClose;
 
         public event Action Leaving;
-        public bool PanelOpen => settingsPanel.activeSelf || noticePanel.activeSelf;
+        public bool PanelOpen => opened != null;
         public int Current => current;
 
         void Start()
         {
-            foreach (int i in new[] { New, Continue, Credits })
+            foreach (int i in new[] { New, Continue })
                 buttons[i].onClick.AddListener(() => Open(noticePanel, noticeClose));
+            buttons[Credits].onClick.AddListener(() => Open(creditsPanel, creditsClose));
             buttons[Settings].onClick.AddListener(() => Open(settingsPanel, settingsClose));
             buttons[Quit].onClick.AddListener(QuitGame);
             settingsClose.onClick.AddListener(ClosePanels);
             noticeClose.onClick.AddListener(ClosePanels);
+            creditsClose.onClick.AddListener(ClosePanels);
             settingsPanel.SetActive(false);
+            creditsPanel.SetActive(false);
             noticePanel.SetActive(false);
             Highlight(New, false);
             EventSystem.current.SetSelectedGameObject(buttons[New].gameObject);
@@ -54,9 +61,7 @@ namespace Changbyeon
             if (PanelOpen && keyboard != null && keyboard.escapeKey.wasPressedThisFrame) { ClosePanels(); return; }
             // 빈 곳을 눌러 선택이 풀려도 키보드로 계속 고를 수 있게 합니다.
             if (EventSystem.current.currentSelectedGameObject == null)
-                EventSystem.current.SetSelectedGameObject(
-                    settingsPanel.activeSelf ? settingsClose.gameObject :
-                    noticePanel.activeSelf ? noticeClose.gameObject : buttons[current].gameObject);
+                EventSystem.current.SetSelectedGameObject(PanelOpen ? openedClose.gameObject : buttons[current].gameObject);
         }
 
         public void Highlight(int index, bool audible = true)
@@ -98,6 +103,8 @@ namespace Changbyeon
         {
             if (leaving || PanelOpen) return;
             sound.PlayOnce(TitleSound.MenuSelect, 0.5f);
+            opened = panel;
+            openedClose = close;
             panel.SetActive(true);
             EventSystem.current.SetSelectedGameObject(close.gameObject);
         }
@@ -106,8 +113,8 @@ namespace Changbyeon
         {
             sound.PlayOnce(TitleSound.MenuSelect, 0.35f);
             GameSettings.Save();
-            settingsPanel.SetActive(false);
-            noticePanel.SetActive(false);
+            opened.SetActive(false);
+            opened = null;
             EventSystem.current.SetSelectedGameObject(buttons[current].gameObject);
         }
 

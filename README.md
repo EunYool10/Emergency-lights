@@ -1,6 +1,6 @@
 # 창변(創變)
 
-2001년 창변아파트 경비실에서 시작하는 3D 공포 게임입니다. 지금은 시작 화면까지 만들어져 있고, 새 게임 · 이어하기 · 크레딧은 준비 중입니다.
+2001년 창변아파트 경비실에서 시작하는 3D 공포 게임입니다. 지금은 시작 화면까지 만들어져 있고, 새 게임 · 이어하기는 준비 중입니다.
 
 ![시작 화면](docs/title.png)
 
@@ -8,14 +8,14 @@
 
 ## 다운로드
 
-누르면 바로 받아집니다. Windows 10 · 11(64비트)용입니다.
+누르면 설치 파일이 바로 받아집니다. Windows 10 · 11(64비트)용입니다.
 
 | 앱 | 내용 | 받기 |
 | --- | --- | --- |
-| 배포용 앱 | 게임을 하는 분을 위한 앱 | [Changbyeon-Windows.zip](https://github.com/EunYool10/Emergency-lights/releases/latest/download/Changbyeon-Windows.zip) |
-| 개발자용 테스트 앱 | 숫자 키로 이상현상을 바로 불러와 확인하는 앱 | [Changbyeon-Dev-Windows.zip](https://github.com/EunYool10/Emergency-lights/releases/latest/download/Changbyeon-Dev-Windows.zip) |
+| 배포용 앱 | 게임을 하는 분을 위한 앱 | [Changbyeon-Setup.exe](https://github.com/EunYool10/Emergency-lights/releases/latest/download/Changbyeon-Setup.exe) |
+| 개발자용 테스트 앱 | 숫자 키로 이상현상을 바로 불러와 확인하는 앱 | [Changbyeon-Dev-Setup.exe](https://github.com/EunYool10/Emergency-lights/releases/latest/download/Changbyeon-Dev-Setup.exe) |
 
-압축을 풀고 폴더 안의 `Changbyeon.exe`를 실행합니다.
+받은 파일을 실행해 설치하면 시작 메뉴와 바탕 화면에 창변이 생깁니다. 두 앱은 함께 설치할 수 있고, Windows 설정의 앱 목록에서 지울 수 있습니다.
 
 ## 조작
 
@@ -41,7 +41,14 @@
 
 ## 만든 사람
 
-제작 은율
+| 역할 | 이름 |
+| --- | --- |
+| 총괄 | 은율 |
+| 부총괄 | 승준 |
+| 서포터 | 진, 우겸 |
+| 테스터 | 윤성, 호승, 예찬 |
+| GUI | 이수연 / 이윤우 |
+| 디자인 | 구한나 |
 
 ## 저작권 · 라이선스
 
