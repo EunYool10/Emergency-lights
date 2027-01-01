@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 852ca1162712ea043b55cdf0a4277ac3, type: 3}
+  m_Name: TitleEvents
+  m_EditorClassIdentifier: Changbyeon::Changbyeon.TitleEventConfig
+  slots:
+  - name: "\uB179\uD654 \uD45C\uC2DC\uB4F1"
+    channel: 0
+    continuous: 1
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 0
+    firstMax: 0
+    minDelay: 0
+    maxDelay: 0
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 0
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.1
+      maxDuration: 0.3
+  - name: "\uACBD\uBE44\uC6D0 \uD638\uD761"
+    channel: 0
+    continuous: 1
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 0
+    firstMax: 0
+    minDelay: 0
+    maxDelay: 0
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 1
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.1
+      maxDuration: 0.3
+  - name: "\uACBD\uBE44\uC6D0 \uBA38\uB9AC\uCE74\uB77D"
+    channel: 0
+    continuous: 1
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 0
+    firstMax: 0
+    minDelay: 0
+    maxDelay: 0
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 4
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.1
+      maxDuration: 0.3
+  - name: "\uACBD\uBE44\uC6D0 \uB208 \uAE5C\uBE61\uC784"
+    channel: 5
+    continuous: 0
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 1.5
+    firstMax: 4
+    minDelay: 3
+    maxDelay: 7
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 2
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.12
+      maxDuration: 0.2
+  - name: "\uACBD\uBE44\uC6D0 \uACE0\uAC1C"
+    channel: 4
+    continuous: 0
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 1
+    firstMax: 1.8
+    minDelay: 1.5
+    maxDelay: 3
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 3
+      weight: 1
+      unlockAt: 0
+      minDuration: 1.5
+      maxDuration: 2.1
+  - name: "\uC81C\uBAA9 \uAE00\uB9AC\uCE58"
+    channel: 1
+    continuous: 0
+    waitsForIdle: 0
+    repeatable: 1
+    firstMin: 6
+    firstMax: 12
+    minDelay: 8
+    maxDelay: 18
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 5
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.15
+      maxDuration: 0.25
+  - name: "CCTV \uC7A1\uC74C"
+    channel: 2
+    continuous: 0
+    waitsForIdle: 1
+    repeatable: 1
+    firstMin: 10
+    firstMax: 16
+    minDelay: 7
+    maxDelay: 16
+    chance: 1
+    firstIsCertain: 0
+    variants:
+    - id: 6
+      weight: 1
+      unlockAt: 0
+      minDuration: 0.1
+      maxDuration: 0.3
+  - name: "CCTV \uADF8\uB9BC\uC790"
+    channel: 3
+    continuous: 0
+    waitsForIdle: 1
+    repeatable: 1
+    firstMin: 25
+    firstMax: 45
+    minDelay: 20
+    maxDelay: 60
+    chance: 0.75
+    firstIsCertain: 1
+    variants:
+    - id: 7
+      weight: 1
+      unlockAt: 25
+      minDuration: 1
+      maxDuration: 2
+    - id: 8
+      weight: 0.8
+      unlockAt: 25
+      minDuration: 2
+      maxDuration: 4
+    - id: 9
+      weight: 0.8
+      unlockAt: 45
+      minDuration: 0.5
+      maxDuration: 1
+  - name: "\uACBD\uBE44\uC6D0 \uC774\uC0C1 \uD589\uB3D9"
+    channel: 4
+    continuous: 0
+    waitsForIdle: 1
+    repeatable: 1
+    firstMin: 60
+    firstMax: 75
+    minDelay: 25
+    maxDelay: 50
+    chance: 0.35
+    firstIsCertain: 0
+    variants:
+    - id: 10
+      weight: 1
+      unlockAt: 60
+      minDuration: 3.1
+      maxDuration: 3.5
+    - id: 11
+      weight: 1
+      unlockAt: 60
+      minDuration: 2
+      maxDuration: 3

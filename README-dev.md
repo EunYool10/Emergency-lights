@@ -1,5 +1,25 @@
 # 개발자 안내
 
+## 게임
+
+Unity 6000.3.31f1(Unity 6.3 LTS), URP로 만듭니다. 저장소 폴더를 Unity Hub에서 그대로 엽니다.
+
+| 위치 | 내용 |
+| --- | --- |
+| Assets/Scenes/Title.unity | 시작 화면 |
+| Assets/Settings/TitleEvents.asset | 이벤트마다의 대기 시간, 실행 시간, 확률 |
+| Assets/Scripts/Title/EventScheduler.cs | 모든 이벤트의 시작, 종료, 겹침 방지 |
+| Assets/Scripts/Title/GuardAnimator.cs | 경비원의 고개, 눈, 머리카락, 호흡, 시선 |
+| Assets/Scripts/Title/TitleGlitch.cs | 제목 글리치 |
+| Assets/Scripts/Title/CctvFeed.cs | CCTV 영상, 시각, 신호 오류 |
+| Assets/Scripts/Title/CctvShadow.cs | 복도를 지나는 그림자 |
+| Assets/Editor/TitleSceneBuilder.cs | 시작 화면 장면과 재질을 만드는 편집기 메뉴 |
+| tools/title_art | 원본 그림을 레이어로 나누고 효과음을 만드는 파이썬 스크립트 |
+
+편집기 메뉴 `창변 > 시작 화면 다시 만들기`는 시작 화면을 처음부터 다시 만들고, 장면에서 직접 고친 내용을 덮어씁니다. `창변 > Windows 빌드`는 build/windows에 실행 파일을 만듭니다.
+
+개발용 빌드는 `-probe shots|menu|soak -out 폴더` 인자로 화면 저장, 메뉴 점검, 장시간 점검을 합니다.
+
 ## 저장소 구성
 
 - README.md는 프로젝트 소개와 자동 갱신 기여자 목록을 담습니다.
