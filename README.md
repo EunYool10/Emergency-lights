@@ -29,8 +29,8 @@
 
 | 계정 | 커밋 수 |
 | --- | ---: |
-| [@EunYool10](https://github.com/EunYool10) | 5 |
-| [@github-actions[bot]](https://github.com/github-actions%5Bbot%5D) | 5 |
+| [@EunYool10](https://github.com/EunYool10) | 6 |
+| [@github-actions[bot]](https://github.com/github-actions%5Bbot%5D) | 6 |
 | [@codex](https://github.com/codex) | 4 |
 | [@appelpf](https://github.com/appelpf) | 1 |
 | [@claude](https://github.com/claude) | 1 |
